@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>無垠宇宙</title>
+<meta name="description" content="從整條銀河一路飛到一顆行星的海岸，中間沒有載入畫面。">
+<meta property="og:title" content="無垠宇宙">
+<meta property="og:description" content="從整條銀河一路飛到一顆行星的海岸，中間沒有載入畫面。">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://questionlu.com/cosmos/">
+<meta property="og:image" content="https://questionlu.com/cosmos/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230c0b0a'/%3E%3Ctext x='32' y='47' font-family='serif' font-weight='900' font-size='42' text-anchor='middle' fill='%23f4f1ea'%3E%E5%9E%A0%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cactus+Classical+Serif&family=Noto+Sans+TC:wght@400;500&display=swap">
+<style>
+:root{color-scheme:dark;--ink:#f4f1ea;--dim:#c9c6c0;--panel:rgba(14,15,18,.95);--line:rgba(244,241,234,.22);--hot:#ff6a4d;--serif:"Cactus Classical Serif","Noto Serif TC","Songti TC","PMingLiU",serif}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:#050507;color:var(--ink);font:16px/1.6 "Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;overflow:hidden;text-shadow:0 1px 10px rgba(0,0,0,.65)}
+[hidden]{display:none!important}
+#view{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none;opacity:0;transition:opacity 1.6s}
+.ready #view{opacity:.999}.fly #view{cursor:grab}.fly #view:active{cursor:grabbing}
+button,input{font:inherit;color:inherit}
+button{min-height:44px;padding:0 16px;background:none;border:1px solid var(--line);border-radius:3px;cursor:pointer;text-shadow:inherit}
+button:hover{border-color:var(--ink)}button:focus-visible,input:focus-visible{outline:2px solid var(--hot);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<canvas id="view" aria-label="即時生成的宇宙景象"></canvas>
+
+<style>
+#load{position:fixed;left:max(6vw,20px);right:max(6vw,20px);bottom:9vh;max-width:420px}
+#bar{height:2px;background:var(--line);margin-bottom:10px}#bar i{display:block;height:100%;width:0;background:var(--ink)}
+#title{position:fixed;inset:0;pointer-events:none;padding:clamp(24px,6vh,64px) max(6vw,20px);display:flex;justify-content:space-between;align-items:flex-end;gap:32px}
+#title>*{pointer-events:auto}
+#title h1{font:400 clamp(84px,19vh,188px)/1 var(--serif);writing-mode:vertical-rl;letter-spacing:.06em;margin:0;align-self:flex-start;order:2;text-shadow:0 0 40px rgba(0,0,0,.5)}
+.intro{max-width:430px}
+.intro p{margin:0 0 22px;font-size:17px}
+.go{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:22px}
+#go{background:var(--ink);color:#111;border-color:var(--ink);text-shadow:none;font-weight:500;padding:0 28px}#go:hover{background:#fff}
+.seed{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.seed input{width:120px;height:44px;background:rgba(0,0,0,.35);border:1px solid var(--line);border-radius:3px;padding:0 12px;font-size:16px}
+@media(max-width:560px){#title{flex-direction:column;justify-content:space-between;align-items:stretch}#title h1{order:0;align-self:flex-end;font-size:clamp(72px,14vh,110px)}}
+</style>
+<div id="load"><div id="bar"><i></i></div><span>準備中</span></div>
+<main id="title" hidden>
+  <h1>無垠</h1>
+  <div class="intro">
+    <p>從整座銀河一路飛到海邊的樹林，再穿過黑洞，抵達下一個宇宙。全程沒有讀取畫面，沒有圖片素材，眼前的一切都由你的顯示卡當場算出來。</p>
+    <div class="go"><button id="go">啟程</button><button id="free">自由飛行</button></div>
+    <div class="seed"><label for="seed">宇宙種子</label><input id="seed" maxlength="24" autocomplete="off" spellcheck="false"><button id="dice">換一個</button></div>
+  </div>
+</main>
+
+<style>
+#cap{position:fixed;left:50%;top:max(9vh,72px);transform:translateX(-50%);width:max-content;max-width:min(92vw,760px);text-align:center;font:400 clamp(19px,2.5vw,27px)/1.5 var(--serif);opacity:0;transition:opacity 1.2s;pointer-events:none;margin:0}
+#cap.on{opacity:1}
+#cap,#hud,#tags,#dest,#again{will-change:transform}
+#hud{position:fixed;inset:auto 0 0 0;padding:16px max(2.4vw,16px) 18px;display:flex;align-items:flex-end;justify-content:space-between;gap:14px 28px;pointer-events:none;transition:opacity .5s}
+#hud>*{pointer-events:auto}
+#pos{pointer-events:none;flex:none;width:250px;font-size:14px;line-height:1.55;color:var(--dim)}
+#where{font:400 30px/1.2 var(--serif);color:var(--ink);margin:0}
+#pos p{margin:0;white-space:nowrap;min-height:1.55em;font-variant-numeric:tabular-nums}
+.ctl{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:flex-end}
+.ctl button{background:rgba(10,11,14,.42);font-size:15px;padding:0 14px}
+.ctl button[aria-expanded=true]{border-color:var(--hot)}
+.time{display:flex;align-items:center;gap:8px;font-size:14px;min-height:44px}
+.time input{width:110px;accent-color:var(--ink);height:44px}#timeV{min-width:4.6em;font-variant-numeric:tabular-nums}
+#thrust{display:none}
+@media(pointer:coarse){#thrust{display:block}}
+#tags button{opacity:0;visibility:hidden;transition:opacity .3s,visibility .3s;will-change:transform;position:absolute;left:0;top:0;min-height:44px;margin:-22px 0 0 0;padding:0 8px 0 14px;border:0;font-size:14px;line-height:1.25;text-align:left;white-space:nowrap}
+#tags button::before{content:"";position:absolute;left:0;top:50%;width:7px;height:7px;margin:-4px 0 0 -4px;border:1px solid var(--ink);border-radius:50%}
+#tags{position:fixed;inset:0;overflow:hidden;pointer-events:none}#tags button.on{opacity:1;visibility:visible;pointer-events:auto}
+#tags b{display:block;font-weight:500}#tags span{color:var(--dim);font-size:13px}
+#again{position:fixed;right:max(2.4vw,16px);bottom:84px;width:min(340px,calc(100vw - 32px));background:var(--panel);border:1px solid var(--line);border-radius:4px;padding:8px}
+#again button{display:block;width:100%;border:0;text-align:left;padding:9px 10px;line-height:1.4}#again button:hover{background:rgba(255,255,255,.09)}#again b{display:block;font-weight:500}#again span{color:var(--dim);font-size:14px}
+#dest{position:fixed;right:max(2.4vw,16px);bottom:84px;width:min(340px,calc(100vw - 32px));max-height:min(66vh,620px);overflow-y:auto;background:var(--panel);border:1px solid var(--line);border-radius:4px;padding:14px 8px 10px}
+#dest h2{font:400 21px/1.3 var(--serif);margin:4px 10px 4px}#dest ul{list-style:none;margin:0 0 12px;padding:0}#dest li{display:flex;align-items:center}
+#dest li button{border:0;flex:1;text-align:left;padding:7px 10px;line-height:1.35}#dest li button:hover{background:rgba(255,255,255,.09)}#dest li .land{flex:none;border:1px solid var(--line);padding:0 12px;min-height:44px;font-size:14px;margin-right:6px}
+#dest b{display:block;font-weight:500}#dest span{color:var(--dim);font-size:14px}
+#dest dl{display:grid;grid-template-columns:auto 1fr;gap:4px 16px;margin:0 10px 6px;font-size:14px}#dest dt{white-space:nowrap}#dest dd{margin:0;color:var(--dim)}
+.clean #hud,.clean #tags,.clean #dest,.clean #again,.clean #cap{opacity:0;pointer-events:none}.clean #hud *{pointer-events:none}
+@media(max-width:700px){#hud{flex-direction:column;align-items:stretch}.ctl{justify-content:flex-start}#dest,#again{bottom:128px}#dest{max-height:52vh}#where{font-size:26px}}
+</style>
+<div id="tags" hidden></div>
+<p id="cap" role="status"></p>
+<section id="hud" hidden aria-label="飛行資訊與控制">
+  <div id="pos"><h2 id="where"></h2><p id="what"></p><p id="alt"></p><p id="spd"></p><p id="lig"></p></div>
+  <div class="ctl">
+    <label class="time">時間 <input type="range" id="time" min="-100" max="100" value="1"><span id="timeV">1 倍</span></label>
+    <button id="thrust">前進</button>
+    <button id="bTour" aria-pressed="true">自由飛行</button>
+    <button id="bDest" aria-expanded="false" aria-controls="dest">目的地</button>
+    <button id="bAgain" aria-expanded="false" aria-controls="again">重來</button>
+    <button id="bSnd" aria-pressed="true">聲音開</button>
+    <button id="bHide">隱藏介面</button>
+  </div>
+</section>
+<div id="again" hidden role="group" aria-label="重來">
+  <button id="aJump"><b>隨機去一顆星球</b><span>留在這個宇宙，換一個地方降落（R 鍵）</span></button>
+  <button id="aNew"><b>換一個新宇宙</b><span>回到開頭畫面，全部重新生成</span></button>
+  <button id="aTour"><b>重看導覽</b><span>同一個宇宙，從銀河外重新出發</span></button>
+</div>
+<nav id="dest" hidden aria-label="目的地"><h2 id="hereT"></h2><ul id="here"></ul><h2>其他星系</h2><ul id="other"></ul>
+<h2>操作方式</h2><dl><dt>拖曳畫面</dt><dd>轉向</dd><dt>W、S、A、D</dt><dd>前後左右</dd><dt>空白鍵、C</dt><dd>上升、下降</dd><dt>Q、E</dt><dd>滾轉</dd><dt>Shift</dt><dd>加速三倍</dd><dt>滾輪</dt><dd>調整油門</dd><dt>R</dt><dd>隨機去一顆星球</dd><dt>T、M、H</dt><dd>導覽、聲音、隱藏介面</dd></dl></nav>
+
+<style>
+#bInfo{position:fixed;left:max(2.4vw,16px);top:16px;display:none;background:rgba(10,11,14,.42);font-size:15px;padding:0 14px;will-change:transform;transition:opacity .5s}
+.ready #bInfo{display:block}#bInfo[aria-expanded=true]{border-color:var(--hot)}
+#info{position:fixed;left:max(2.4vw,16px);top:72px;width:min(560px,calc(100vw - 32px));max-height:calc(100% - 92px);overflow-y:auto;overscroll-behavior:contain;background:#0e0f12;border:1px solid var(--line);border-radius:4px;padding:16px 20px 20px;text-shadow:none;outline:0;will-change:transform;z-index:3}
+#info header{display:flex;justify-content:space-between;align-items:center;gap:12px}
+#info h2{font:400 23px/1.3 var(--serif);margin:22px 0 6px}#info header h2{margin:0}
+#info p{margin:8px 0;color:#dedbd4}#info ul{list-style:none;margin:0;padding:0}
+#info li{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:12px 0;border-top:1px solid rgba(244,241,234,.12)}#info li:first-child{border-top:0}
+#info h3{font-size:16px;font-weight:500;margin:0}#info li p{margin:2px 0 0;font-size:15px;line-height:1.55;color:var(--dim)}#info li button{flex:none;font-size:15px;padding:0 13px}
+.clean #bInfo,.clean #info{opacity:0;pointer-events:none}
+#title{padding-top:max(clamp(24px,6vh,64px),24px)}
+</style>
+<button id="bInfo" aria-expanded="false" aria-controls="info">說明</button>
+<section id="info" hidden role="dialog" aria-labelledby="infoT" tabindex="-1">
+  <header><h2 id="infoT">這是什麼</h2><button id="infoX">關閉</button></header>
+  <p>《無垠》是一個可以自由飛行的宇宙。沒有圖片、3D 模型、音檔，也沒有用遊戲引擎，你看到和聽到的一切都由程式當場算出來。從銀河外到樹林上方，中間不會切換場景。</p>
+  <p>「宇宙種子」決定整個宇宙的長相。輸入同一個種子，永遠得到同一個宇宙，裡面有 20 個恆星系。</p>
+  <h2>有哪些效果</h2>
+  <ul>
+    <li><div><h3>整座銀河</h3><p>旋臂、塵埃帶和粉紅色星雲都有真正的厚度，再疊上數萬個星團光點。飛近時星星會從身邊掠過。</p></div><button data-see="galaxy" aria-label="從外面看：整座銀河">從外面看</button></li>
+    <li><div><h3>會彎曲光線的黑洞</h3><p>每個像素都沿著廣義相對論的彎曲時空往回追光，所以你會看到吸積盤被翻到黑洞上方，背後的銀河也被拉成拱形。朝你轉過來的那一側比較亮，這是都卜勒效應。</p></div><button data-see="hole" aria-label="去看看：會彎曲光線的黑洞">去看看</button></li>
+    <li><div><h3>墜入事件視界</h3><p>可以穿過黑洞的邊界，回頭看外面的宇宙縮成一扇窗，然後在另一個宇宙醒來。</p></div><button data-see="fall" aria-label="跳進去：墜入事件視界">跳進去</button></li>
+    <li><div><h3>恆星表面</h3><p>翻騰的對流紋、黑子、日冕和日珥。</p></div><button data-see="star" aria-label="去看看：恆星表面">去看看</button></li>
+    <li><div><h3>從太空一路降落</h3><p>山脈、溪溝、海岸和湖泊邊飛邊生成，越靠近越細，可以貼到離地幾公尺。海面有波紋、淺灘漸層和太陽反光，樹木會隨風搖動。</p></div><button data-see="sea" aria-label="降落：從太空一路降落">降落</button></li>
+    <li><div><h3>帶環的氣態巨行星</h3><p>雲帶和大風暴會流動，環的影子落在行星上，行星的影子也落在環上。</p></div><button data-see="giant" aria-label="去看看：帶環的氣態巨行星">去看看</button></li>
+    <li><div><h3>熔岩世界</h3><p>發光的熔岩湖和裂縫，地殼會漂在上面。</p></div><button data-see="lava" aria-label="降落：熔岩世界">降落</button></li>
+    <li><div><h3>冰封世界</h3><p>縱橫的冰脊與藍色裂隙。</p></div><button data-see="ice" aria-label="降落：冰封世界">降落</button></li>
+    <li><div><h3>沙漠世界</h3><p>層狀峽谷、台地和沙丘。</p></div><button data-see="desert" aria-label="降落：沙漠世界">降落</button></li>
+    <li><div><h3>夜面的城市燈光</h3><p>有些海洋行星的夜晚看得到聚落的燈火。</p></div><button data-see="city" aria-label="去看看：夜面的城市燈光">去看看</button></li>
+  </ul>
+  <h2>整體畫面與聲音</h2>
+  <p>天空的藍色、夕陽的紅色來自大氣散射計算，不是貼圖。雲是立體的，可以穿過去，也會在地面投下影子。曝光會像眼睛一樣自動適應明暗。配樂依種子即時合成，接近黑洞時會變低沉，進入大氣層會聽到風聲。</p>
+  <h2>真實與想像</h2>
+  <p>黑洞周圍的光線路徑是照物理方程式算的，並和理論值比對過。大氣用的是簡化過的物理模型。星球的樣貌、大小和距離則為了好看調整過，飛行速度也不受光速限制。</p>
+</section>
+
+<script src="js/core.js?v=20261225"></script>
+<script src="js/glsl.js?v=20261225"></script>
+<script src="js/sky.js?v=20261225"></script>
+<script src="js/terrain.js?v=20261225"></script>
+<script src="js/cosmos.js?v=20261225"></script>
+<script src="js/post.js?v=20261225"></script>
+<script src="js/world.js?v=20261225"></script>
+<script src="js/flight.js?v=20261225"></script>
+<script src="js/audio.js?v=20261225"></script>
+<script src="js/main.js?v=20261225"></script>
+</body>
+</html>

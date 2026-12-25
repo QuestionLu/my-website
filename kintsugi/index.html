@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<title>金繕</title>
+<meta name="description" content="第一人稱動作遊戲。站著不動，時間就幾乎停下來。三章三十關，用滑鼠和鍵盤玩。">
+<meta property="og:title" content="金繕">
+<meta property="og:description" content="第一人稱動作遊戲。站著不動，時間就幾乎停下來。三章三十關，用滑鼠和鍵盤玩。">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://questionlu.com/kintsugi/">
+<meta property="og:image" content="https://questionlu.com/kintsugi/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230c0b0a'/%3E%3Ctext x='32' y='47' font-family='serif' font-weight='900' font-size='42' text-anchor='middle' fill='%23e3ae4c'%3E%E9%87%91%3C/text%3E%3C/svg%3E">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@500;900&display=swap">
+<link rel="stylesheet" href="css/ui.css?v=20261225">
+</head>
+<body>
+<div id="app">
+<canvas id="view"></canvas>
+
+<div id="hud" class="pg">
+  <div id="xh"><svg viewBox="0 0 36 36"><circle class="bg" cx="18" cy="18" r="11" pathLength="100"/><circle id="ring" cx="18" cy="18" r="11" pathLength="100"/></svg><i></i></div>
+  <div id="hz"><i></i><i></i><i></i><i></i></div>
+  <div id="am"></div><div id="tg"></div>
+  <div id="cb0"><s>韻</s><b id="cbn">0</b><i id="cbm"></i><div><u id="cbb"></u></div></div>
+  <div id="feats"></div>
+  <div id="gau"><svg viewBox="0 0 300 40"><path class="k" d="M4 24 L30 17 L48 27 L79 12 L98 22 L124 15 L146 26"/><path class="k" d="M156 23 L182 13 L203 26 L228 16 L251 28 L272 14 L296 21"/><path class="k b" d="M79 12 L88 2 M203 26 L212 37 M48 27 L42 38 M251 28 L262 38"/><path id="g0" pathLength="1" d="M4 24 L30 17 L48 27 L79 12 L98 22 L124 15 L146 26"/><path id="g1" pathLength="1" d="M156 23 L182 13 L203 26 L228 16 L251 28 L272 14 L296 21"/></svg><p><kbd>F</kbd>萬片歸宗</p></div>
+  <div id="run"><b id="rr"></b><div id="hp"></div><div id="pks"></div></div>
+  <div id="boss"><b id="bn"></b><div><i id="bb"></i></div></div>
+  <div id="note"></div>
+  <div id="les"><h3></h3><p></p><p class="say"></p><div id="ldt"></div><em>成</em></div>
+  <div id="lm"><i></i></div>
+  <div id="pops"></div>
+  <div id="dvm">測試模式</div>
+  <div id="tip"></div>
+</div>
+<svg id="crk" viewBox="0 0 1600 900" preserveAspectRatio="none"><path pathLength="1" d="M820 470 L700 380 L640 400 L520 260 L400 250 L260 90 L180 -10"/><path pathLength="1" d="M820 470 L960 420 L1010 330 L1180 290 L1290 150 L1420 120 L1610 -20"/><path pathLength="1" d="M820 470 L860 600 L970 660 L1000 780 L1120 830 L1160 910"/><path pathLength="1" d="M820 470 L690 560 L620 540 L480 680 L330 700 L210 840 L60 910"/><path pathLength="1" d="M1010 330 L1120 440 L1300 470 L1380 590 L1610 640"/><path pathLength="1" d="M640 400 L420 440 L300 400 L120 470 L-10 440"/></svg>
+<div id="cnt"></div>
+<div id="skp"><button id="sk2">跳過教學<kbd>Enter</kbd></button><button id="sk1">跳過這一步<kbd>N</kbd></button></div>
+<div id="big"></div>
+
+<div id="rep" class="pg">
+  <div class="rh"><div id="rn"></div><div id="rs"></div><div id="rl"></div></div>
+  <div class="rg"><div id="gr"></div><dl><dt>分數</dt><dd id="gs"></dd><dt>爆頭</dt><dd id="gh"></dd><dt>最長韻律</dt><dd id="gc"></dd><dt>金子</dt><dd id="gp"></dd></dl><div id="sls"></div></div>
+  <div class="rf"><span><kbd>左鍵</kbd><a id="nx">下一關</a></span><span><kbd>空白鍵</kbd>換到第三人稱</span><span><kbd>R</kbd>重玩這一關</span><span><kbd>Esc</kbd>標題</span></div>
+</div>
+
+<div id="cards" class="pg"><h2 id="cdt"></h2><p class="cs">挑一張釉方</p><div id="cds"></div><p class="ch"><kbd>滑鼠左右</kbd>選<kbd>左鍵</kbd>拿走</p></div>
+
+<div id="over" class="pg box"><h2 id="ok"></h2><dl id="os"></dl><div id="op"></div><div class="row"><button id="oa">再來一次</button><button id="om">回到標題</button></div></div>
+
+<div id="lin" class="pg box"><h2>先學怎麼玩</h2><p>二十步，每一步親手試一次，成功了才往下。<br>大約五分鐘，隨時可以從右上角跳過。</p><b>點一下開始</b></div>
+
+<div id="grad" class="pg box"><h2>出師</h2><p>剩下三件事，看過就好</p><div class="g3">
+  <div><div class="ic"><i>過</i><i>疾</i><i>擲</i></div><h3>評等與印章</h3><p>每關打完會依分數給評等，從粗陶到天青。每關還有三枚印章，條件寫在進關畫面和暫停畫面。</p></div>
+  <div><div class="ic"><u style="background:#8fb59f"></u><u style="background:#23479b"></u><u style="background:#8b1a16"></u><u style="background:#d9a441"></u></div><h3>金子與釉櫃</h3><p>分數、印章都會變成金子。到標題的「釉櫃」換釉色，你的手和重播裡的自己都會變樣。</p></div>
+  <div><div class="ic"><s>裂</s><s style="color:#2f6b52">炸</s><s style="color:#a8721a">斬</s></div><h3>入窯與無盡</h3><p>過第二關後開放「入窯」：十間房、三條命，每間挑一張釉方，最後打大魔王。選關裡還有無盡模式。</p></div>
+</div><div class="row"><button id="gd1">開始第一關</button><button id="gd2">回到標題</button></div></div>
+
+<div id="card" class="pg"><div id="lg"></div><div class="cv"><span id="lk"></span><b id="ln"></b><em id="ls"></em></div><div class="bar"><i id="cb"></i></div></div>
+
+<div id="cover" class="pg on load"><h1>金繕</h1><p id="lt">練泥</p><div class="bar"><i id="lb1"></i></div></div>
+<div id="load" hidden></div>
+
+<div id="menu" class="pg">
+  <h1 aria-label="金繕"><span>金</span><span>繕</span><svg viewBox="0 0 220 420" preserveAspectRatio="none"><path pathLength="1" d="M168 -8 L150 52 L172 88 L128 140 L140 196 L84 236 L98 300 L52 340 L60 428"/><path pathLength="1" d="M150 52 L96 74 L70 60"/><path pathLength="1" d="M128 140 L186 168 L226 160"/><path pathLength="1" d="M84 236 L30 222 L-6 250"/><path pathLength="1" d="M98 300 L160 322 L182 372"/></svg></h1>
+  <p class="sub">碎了的，用金補起來。</p>
+  <nav><button id="go">開始</button><button id="br">入窯<i id="brs"></i></button><button id="bl">選關<i>三十關</i></button><button id="bq">淬火<i>十個挑戰</i></button><button id="bc">釉櫃<i><u id="mg">0</u> 金</i></button><button id="bf">招式<i>加分打法</i></button><button id="bt">教學<i>二十步</i></button><button id="bs">設定</button><button id="bh">說明</button></nav>
+  <p class="ft">左右移動滑鼠，試著撥動時間</p>
+  <p class="cr">個人練習作品，非商業。玩法受 SUPERHOT 啟發，與其開發團隊無關。</p>
+</div>
+
+<div id="lvs" class="pg box"><div class="hd"><h2><button id="tb0">一章・碎</button><button id="tb1">二章・尋</button><button id="tb2">三章・繕</button><button id="tb3">淬火</button></h2><span id="lsn"></span><button id="lst">讀故事</button><button id="lb">返回</button></div><div id="grid"></div></div>
+
+<div id="sty" class="pg box"><h3 id="sth"></h3><div id="stl"></div><div id="stz">金繕</div><button id="stn"></button></div>
+
+<div id="cab" class="pg"><div class="cp"><div class="hd"><h2>釉櫃</h2><span><u id="cg">0</u> 金</span><button id="cx">返回</button></div><div id="gl"></div></div></div>
+
+<div id="pause" class="pg box"><h2>暫停</h2><div id="pinf"></div><div class="col"><button id="pc">繼續</button><button id="pr">重來這一關</button><button id="ps">設定</button><button id="ph">說明</button><button id="pm">回到標題</button></div></div>
+
+<div id="sub" class="box"><div class="pn">
+  <section id="set" hidden><h2>設定</h2>
+    <label>滑鼠靈敏度<input id="sen" type="range" min=".2" max="3" step=".05"><output id="senv"></output></label>
+    <label>音效<input id="vs" type="range" min="0" max="1" step=".02"><output id="vsv"></output></label>
+    <label>音樂<input id="vm" type="range" min="0" max="1" step=".02"><output id="vmv"></output></label>
+    <div id="sndt"><button id="stt">試聽</button><span id="stm"></span></div>
+    <div class="q">可撿物品輪廓<div id="ols" class="qz"><button data-o="1">顯示</button><button data-o="0">不顯示</button></div></div>
+    <div id="dev" hidden><div class="q">無限子彈<div class="ob"><button data-d="inf:0">關</button><button data-d="inf:1">開</button></div></div><div class="q">無限生命<div class="ob"><button data-d="imm:0">關</button><button data-d="imm:1">開</button></div></div><p>測試用。開著的時候可以照常過關、解鎖下一關，但不計印章、紀錄和金子。</p></div>
+    <div class="q">畫質<div id="qs"><button data-q="auto">自動</button><button data-q="high">高</button><button data-q="mid">中</button><button data-q="low">低</button></div></div>
+  </section>
+  <section id="fts" hidden><h2>招式</h2><p id="fn"></p><div id="fl"></div></section>
+  <section id="help" hidden><h2>說明</h2>
+    <div class="hc"><div><h3>操作</h3><dl><dt>滑鼠</dt><dd>看</dd><dt>W A S D</dt><dd>走，時間跟著走</dd><dt>左鍵</dt><dd>開槍、揮刀、出拳、拿起</dd><dt>右鍵</dt><dd>丟出手上的東西；空手對著桌子時掀桌</dd><dt>F 或中鍵</dt><dd>萬片歸宗（要一格金線）</dd><dt>空白鍵</dt><dd>跳，可以停在半空</dd><dt>C 或 Shift</dt><dd>蹲</dd><dt>R</dt><dd>重來</dd><dt>Esc</dt><dd>暫停</dd></dl></div>
+    <div><h3>打法</h3><ul><li>站著不動，世界幾乎靜止。轉頭和出手會讓時間往前一點點。</li><li>打得漂亮會跳出招式名，連著用不同的招式，韻律越疊越高，金線也漲得越快。</li><li>金線滿一格，可以按 F 把滿地碎瓷吸起來射向敵人；留著不用，中槍時會替你補起來。</li><li>有輪廓的東西都能拿：金色是武器，青色是瓷器，紅色是火藥罈。灰白色的槍沒子彈了，只能丟。走近變成綠色，就是拿得到。</li><li>打頭有額外加分。手槍有三分之一、步槍有五分之一的機會還你子彈，散彈槍要貼到臉上才會還。從背後打、接住槍馬上開、子彈擦身時反擊，也都會加分。</li><li>丟東西砸中敵人，他的槍會朝你飛來，半空就能接住。</li><li>紅色的火藥罈會爆炸，敵人丟過來的也接得住。燈籠打下來會起火。</li><li>舉盤子的繞到側面，或拿東西砸。套著大甕的會直衝，引他去撞牆。有金線瞄著你，就快離開那條線。</li></ul></div>
+    <div><h3>模式</h3><ul><li>選關：三十關，每關三枚印章。三十個關名連起來是一個故事，過關越多讀得越多。</li><li>入窯：十間房，每間打完挑一張釉方，能力會疊加。只有三條命，最後一間是百衲。</li><li>淬火：同樣的場景換上新規則，十個挑戰。過五個、過十個各送一種釉色。</li><li>無盡：每打碎一定數量，也能挑釉方。</li><li>金子拿去釉櫃換釉色，換上之後，你的手和重播裡的自己都會變。</li></ul><h3>關於這個遊戲</h3><ul><li>這是個人練習作品，免費分享，沒有商業用途，由 Claude 協助製作。</li><li>「玩家行動時時間才流動」的玩法，靈感來自 SUPERHOT Team 的《SUPERHOT》。本作和該團隊沒有任何關係，也沒有使用他們的程式、模型、美術、文字或聲音。SUPERHOT 是其權利人的商標。</li><li>字型：思源宋體（Noto Serif TC），採 SIL 開放字型授權。</li></ul><h3>裡面有什麼</h3><ul><li>模型、紋樣、光影、音效、配樂全部由程式即時算出來，沒有用任何現成素材。</li><li>瓷人預先切成五百多片，每片都有自己的重量；刀切的斷面是當場算的。</li><li>你碎掉之後的倒帶，是真的把剛才那段倒著放。</li></ul></div></div>
+  </section>
+  <button id="sx">關閉</button></div></div>
+</div>
+<script src="js/core.js?v=20261225"></script>
+<script src="js/mesh.js?v=20261225"></script>
+<script src="js/pattern.js?v=20261225"></script>
+<script src="js/models.js?v=20261225"></script>
+<script src="js/body.js?v=20261225"></script>
+<script src="js/char.js?v=20261225"></script>
+<script src="js/render.js?v=20261225"></script>
+<script src="js/levels.js?v=20261225"></script>
+<script src="js/world.js?v=20261225"></script>
+<script src="js/levels2.js?v=20261225"></script>
+<script src="js/levels3.js?v=20261225"></script>
+<script src="js/audio.js?v=20261225"></script>
+<script src="js/player.js?v=20261225"></script>
+<script src="js/enemy.js?v=20261225"></script>
+<script src="js/game.js?v=20261225"></script>
+<script src="js/destruct.js?v=20261225"></script>
+<script src="js/style.js?v=20261225"></script>
+<script src="js/perk.js?v=20261225"></script>
+<script src="js/run.js?v=20261225"></script>
+<script src="js/meta.js?v=20261225"></script>
+<script src="js/story.js?v=20261225"></script>
+<script src="js/hint.js?v=20261225"></script>
+<script src="js/learn.js?v=20261225"></script>
+<script src="js/trial.js?v=20261225"></script>
+<script>if(!matchMedia('(any-pointer:fine)').matches){window.__DEV=true;document.querySelector('#lt').textContent='這個遊戲要用滑鼠和鍵盤，請用電腦開';}</script>
+<script src="js/main.js?v=20261225"></script>
+</body>
+</html>
